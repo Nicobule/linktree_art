@@ -236,7 +236,7 @@ const PROFILE = {
   handle: "github.com/nicobule",
   initials: "NB",
   avatar: "",                       // es. "img/avatar.jpg"
-  bio: "Il primo lavoro è Sound Visual Art: carichi un'immagine e la trasformi in ASCII, Braille, retino o pixel che si muovono con la musica o con la voce dal microfono. Altri esperimenti sono in lavorazione e compariranno qui, uno alla volta.",
+  bio: "Ecco un po' di miei lavori, spero vi piacciano!",
 };
 
 /* Un progetto con wip: true è una tessera "in lavorazione": non ha link.
@@ -244,7 +244,7 @@ const PROFILE = {
 const WORKS = [
   { title: "Sound Visual Art", desc: "Immagini trasformate in caratteri, retini e pixel che reagiscono al suono e al puntatore. Palette fosforo, ambra e Game Boy, effetti CRT, glitch e bloom; salva in PNG o registra.", lang: "HTML", year: 2026, repo: "https://github.com/nicobule/sound_visual_art", demo: "https://nicobule.github.io/sound_visual_art/", image: "", art: "ascii", colors: ["#0B0F0C", "#7CFF8A"] },
   { title: "Vestigia", desc: "Installazione generativa: una telecamera osserva uno spazio e ogni passaggio lascia una traccia semi-trasparente che non si cancella mai, fino a saturazione. Versione diurna e notturna.", lang: "Python", year: 2026, repo: "https://github.com/nicobule/vestigia", demo: "https://nicobule.github.io/vestigia/", image: "https://nicobule.github.io/vestigia/media/vestigia_2026-09-11_17-59-37.jpg", art: "flow", colors: ["#F28C28", "#2B3FD6"] },
-  { wip: true, art: "grid" },
+  { title: "Sound Visual Art 2.0", desc: "La nuova versione: 17 stili tra caratteri, forme, vetrate ed esagoni, 10 palette, glitch, distorsioni e blob tracking. Funziona anche da telefono e l'immagine resta sul tuo dispositivo.", lang: "JavaScript", year: 2026, repo: "https://github.com/nicobule/soundvisual2.0", demo: "https://nicobule.github.io/soundvisual2.0/", image: "", art: "hex", colors: ["#0E0B16", "#FF5BD6"] },
   { wip: true, art: "waves" },
   { wip: true, art: "dots" },
   { wip: true, art: "rings" },
@@ -286,6 +286,22 @@ const ARTS = {
       const ch = chars[Math.max(0, Math.min(chars.length - 1, Math.floor(v * chars.length)))];
       ctx.globalAlpha = 0.5 + Math.max(0, v) * 0.5;
       ctx.fillText(ch, i * c + c / 2, j * c + c / 2);
+    }
+    ctx.globalAlpha = 1;
+  },
+  hex(ctx, s, r) {
+    const R = s / 11, w = Math.sqrt(3) * R, ph = r() * 6;
+    for (let row = -1, y = 0; y < s + R; row++, y = row * R * 1.5) {
+      for (let x = (row % 2 ? w / 2 : 0) - w; x < s + w; x += w) {
+        const v = Math.sin(Math.hypot(x - s * 0.55, y - s * 0.45) / s * 9 - ph) * 0.5 + 0.5;
+        ctx.globalAlpha = 0.15 + v * 0.85;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = Math.PI / 6 + k * Math.PI / 3, rr = R * (0.45 + v * 0.45);
+          ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        }
+        ctx.closePath(); ctx.fill();
+      }
     }
     ctx.globalAlpha = 1;
   },
