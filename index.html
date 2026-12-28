@@ -188,6 +188,15 @@ const PROFILE = {
 
 const WORKS = [
   {
+    title: "The Loop",
+    desc: "Un'installazione video in cui si cammina: uno spazio nero fatto di punti, un monitor a tubo catodico e un cubo su cui sedersi. Quando il video finisce, chi guarda sviene e si risveglia all'inizio. Attenzione: contiene luci intermittenti.",
+    demo: "https://nicobule.github.io/TheLoop/", cta: "Entra",
+    repo: "https://github.com/nicobule/TheLoop",
+    cover: "img/theloop.jpg",
+    tiles: ["img/theloop-1.jpg", "img/theloop-2.jpg", "img/theloop-3.jpg"],
+    featured: true, art: "dots", colors: ["#000000", "#F4F4F2"],
+  },
+  {
     title: "Memories",
     desc: "Un video che compone la propria musica: un programma legge ogni fotogramma, i colori diventano una melodia di sottofondo e ogni movimento fa nascere nuove note.",
     demo: "https://nicobule.github.io/memories/", cta: "Guarda il video",
@@ -223,7 +232,6 @@ const WORKS = [
     tiles: ["img/vestigia-1.jpg", "img/vestigia-2.jpg"],
     art: "flow", colors: ["#F28C28", "#2B3FD6"],
   },
-  { wip: true, art: "dots" },
   { wip: true, art: "rings" },
 ];
 
@@ -233,11 +241,11 @@ const LINKS = [
   // { label: "Email", url: "mailto:tuoindirizzo@esempio.it" },
 ];
 
-const FOOTER = "Il codice è libero: forkalo, rompilo, rifallo. Se ne nasce qualcosa, fammelo vedere.";
+const FOOTER = "Il codice dei due Sound Visual Art è libero: forkalo, rompilo, rifallo. Se ne nasce qualcosa, fammelo vedere.";
 
 /* Griglia: colonne, caselle vuote (almeno: se ne aggiungono per completare
    l'ultima riga) e millisecondi tra uno scambio e l'altro. */
-const GRID = { cols: 5, emptyCells: 8, intervalMs: 1600 };
+const GRID = { cols: 5, emptyCells: 6, intervalMs: 1600 };
 /* ===================================================================== */
 </script>
 
